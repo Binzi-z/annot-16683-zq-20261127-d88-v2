@@ -1,0 +1,38 @@
+{
+  "asOf": "2026-11-29T00:00:00Z",
+  "levels": {
+    "nodes": ["A", "B", "U1", "U2", "Z"],
+    "edges": [
+      { "from": "A", "to": "U1" },
+      { "from": "A", "to": "U2" },
+      { "from": "B", "to": "U1" },
+      { "from": "B", "to": "U2" },
+      { "from": "U1", "to": "Z" }
+    ]
+  },
+  "categoryDomains": [
+    { "domain": "d", "nodes": ["x"], "edges": [] }
+  ],
+  "fragments": [
+    { "id": "FA", "contentDigest": "da" },
+    { "id": "FB", "contentDigest": "db" }
+  ],
+  "batches": [
+    {
+      "id": "b1",
+      "imports": [
+        { "fragment": "FA", "label": { "level": "A", "categories": [] }, "digest": "da" },
+        { "fragment": "FB", "label": { "level": "B", "categories": [] }, "digest": "db" }
+      ]
+    }
+  ],
+  "components": [
+    { "id": "KAB", "fragments": ["FA", "FB"] }
+  ],
+  "receivers": [
+    { "id": "R", "domain": "d", "clearance": { "level": "Z", "categories": [] } }
+  ],
+  "paragraphs": [
+    { "id": "P", "receiver": "R", "segments": [{ "component": "KAB" }] }
+  ]
+}

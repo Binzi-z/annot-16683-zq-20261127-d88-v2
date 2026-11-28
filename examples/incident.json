@@ -1,0 +1,90 @@
+{
+  "asOf": "2026-11-29T00:00:00Z",
+  "levels": {
+    "nodes": ["PUBLIC", "INTERNAL", "SECRET"],
+    "edges": [
+      { "from": "PUBLIC", "to": "INTERNAL" },
+      { "from": "INTERNAL", "to": "SECRET" }
+    ]
+  },
+  "categoryDomains": [
+    {
+      "domain": "hr",
+      "nodes": ["payroll", "manager"],
+      "edges": [{ "from": "payroll", "to": "manager" }]
+    },
+    {
+      "domain": "fin",
+      "nodes": ["ledger", "manager"],
+      "edges": []
+    }
+  ],
+  "fragments": [
+    { "id": "F1", "contentDigest": "digest-f1-v1" },
+    { "id": "F2", "contentDigest": "digest-f2-v1" }
+  ],
+  "batches": [
+    {
+      "id": "batch-1",
+      "imports": [
+        {
+          "fragment": "F1",
+          "label": { "level": "SECRET", "categories": [{ "domain": "hr", "name": "payroll" }] },
+          "digest": "digest-f1-v1"
+        },
+        {
+          "fragment": "F2",
+          "label": { "level": "INTERNAL", "categories": [{ "domain": "fin", "name": "ledger" }] },
+          "digest": "digest-f2-v1"
+        }
+      ]
+    },
+    {
+      "id": "batch-2",
+      "imports": [
+        {
+          "fragment": "F1",
+          "label": { "level": "INTERNAL", "categories": [{ "domain": "hr", "name": "payroll" }] },
+          "digest": "digest-f1-v2"
+        },
+        {
+          "fragment": "F2",
+          "label": { "level": "PUBLIC", "categories": [] },
+          "digest": "digest-f2-v2"
+        }
+      ]
+    }
+  ],
+  "components": [
+    { "id": "K1", "fragments": ["F1"] },
+    { "id": "K2", "fragments": ["F2"] }
+  ],
+  "approvals": [
+    {
+      "id": "A1",
+      "component": "K1",
+      "digest": "digest-f1-v1",
+      "receiverDomain": "hr",
+      "from": { "level": "SECRET", "categories": [{ "domain": "hr", "name": "payroll" }] },
+      "to": { "level": "INTERNAL", "categories": [{ "domain": "hr", "name": "payroll" }] },
+      "expiresAt": "2026-12-31T00:00:00Z"
+    }
+  ],
+  "receivers": [
+    {
+      "id": "R-hr",
+      "domain": "hr",
+      "clearance": { "level": "INTERNAL", "categories": [{ "domain": "hr", "name": "payroll" }] }
+    }
+  ],
+  "paragraphs": [
+    {
+      "id": "P1",
+      "receiver": "R-hr",
+      "segments": [
+        { "component": "K1", "approval": "A1" },
+        { "component": "K2" }
+      ]
+    }
+  ]
+}

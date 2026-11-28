@@ -11,3 +11,6 @@ __pycache__/
 artifacts/
 recordings/
 *.mp4
+*.exe
+report.json
+amb.json
